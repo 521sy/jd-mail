@@ -1,0 +1,158 @@
+/* Header - 页面头部组件样式 */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border-light);
+  transition: all var(--transition-fast);
+}
+
+.app-header--scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.app-header__container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xl);
+}
+
+/* Logo区域 */
+.app-header__brand {
+  flex-shrink: 0;
+}
+
+.app-header__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  text-decoration: none;
+}
+
+.app-header__logo-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.app-header__logo-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.5px;
+}
+
+/* 导航菜单 */
+.app-header__nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.app-header__nav-list {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.app-header__nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.app-header__nav-item:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+}
+
+.app-header__nav-item.active {
+  color: var(--color-primary);
+  background: rgba(225, 37, 27, 0.08);
+}
+
+.app-header__nav-icon {
+  font-size: 16px;
+}
+
+.app-header__nav-label {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .app-header__nav-label {
+    display: inline;
+  }
+}
+
+/* 用户区域 */
+.app-header__user {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.app-header__user-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.app-header__user-btn:hover {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+.app-header__notification-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: white;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-header__user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.app-header__user-avatar:hover {
+  transform: scale(1.05);
+}

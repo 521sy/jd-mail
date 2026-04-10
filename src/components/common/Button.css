@@ -1,0 +1,139 @@
+/* Button - 按钮组件样式 */
+
+/* 按钮基础样式 */
+.jd-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  font-family: var(--font-body);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* 尺寸变体 */
+.jd-button--sm {
+  height: 32px;
+  padding: 0 var(--spacing-md);
+  font-size: 12px;
+}
+
+.jd-button--md {
+  height: 40px;
+  padding: 0 var(--spacing-lg);
+  font-size: 14px;
+}
+
+.jd-button--lg {
+  height: 48px;
+  padding: 0 var(--spacing-xl);
+  font-size: 16px;
+}
+
+/* 主要按钮 */
+.jd-button--primary {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+}
+
+.jd-button--primary:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* 次要按钮 */
+.jd-button--secondary {
+  background: var(--color-secondary);
+  color: white;
+  border: none;
+}
+
+.jd-button--secondary:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* 轮廓按钮 */
+.jd-button--outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.jd-button--outline:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* 危险按钮 */
+.jd-button--danger {
+  background: var(--color-danger);
+  color: white;
+  border: none;
+}
+
+.jd-button--danger:hover:not(:disabled) {
+  background: #d93d40;
+  transform: translateY(-1px);
+}
+
+/* 幽灵按钮 */
+.jd-button--ghost {
+  background: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+
+.jd-button--ghost:hover:not(:disabled) {
+  background: var(--color-bg-primary);
+  border-color: var(--color-text-muted);
+}
+
+/* 禁用状态 */
+.jd-button--disabled,
+.jd-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* 加载状态 */
+.jd-button--loading {
+  cursor: wait;
+}
+
+.jd-button__spinner {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-icon {
+  width: 18px;
+  height: 18px;
+  animation: spin 1s linear infinite;
+}
+
+.spinner-icon circle {
+  stroke: currentColor;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 45;
+  stroke-linecap: round;
+}
+
+.jd-button__text--hidden {
+  visibility: hidden;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

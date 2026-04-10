@@ -1,0 +1,34 @@
+/* VirtualList - 虚拟列表组件样式 */
+
+.virtual-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+  will-change: transform;
+}
+
+.virtual-list__inner {
+  contain: strict;
+}
+
+.virtual-list__item {
+  contain: layout style;
+}
+
+/* 滚动条轨道 */
+.virtual-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.virtual-list::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-full);
+}
+
+.virtual-list::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+.virtual-list::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}

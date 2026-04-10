@@ -1,0 +1,259 @@
+/* StoreMap - 仓库地图组件样式 */
+
+.store-map {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: var(--spacing-lg);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 500px;
+}
+
+/* 地图容器 */
+.store-map__container {
+  position: relative;
+  min-height: 400px;
+}
+
+.store-map__canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* 自定义标记点样式 - 模拟高德地图风格 */
+.store-map__marker-icon {
+  background: none;
+  border: none;
+}
+
+.store-map__canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #eef1f5;
+}
+
+.store-map__marker-pin {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  animation: markerBounce 2s infinite;
+}
+
+.store-map__marker-dot {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #ff4444, #cc0000);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  position: absolute;
+  top: 0;
+  left: 5px;
+  transition: all 0.3s ease;
+}
+
+.store-map__marker-pulse {
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 68, 68, 0.3);
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: markerPulse 2s infinite;
+  opacity: 0;
+}
+
+.store-map__marker-pin:hover .store-map__marker-dot {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.store-map__marker-pin:hover .store-map__marker-pulse {
+  opacity: 1;
+}
+
+/* 标记点动画 */
+@keyframes markerBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes markerPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Leaflet地图样式覆盖 - 高德地图风格 */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius-md);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 控制按钮样式 */
+.leaflet-control-container {
+  font-family: inherit;
+}
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #333 !important;
+  border: 1px solid #ddd !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s ease !important;
+}
+
+.leaflet-control-zoom-in:hover,
+.leaflet-control-zoom-out:hover {
+  background: #fff !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* 弹窗样式 - 高德地图风格 */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  border: none;
+  background: #fff;
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 16px;
+  line-height: 1.5;
+}
+
+.leaflet-popup-tip {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.store-map__popup h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.store-map__popup p {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 4px 0;
+}
+
+.store-map__popup p:last-child {
+  margin-bottom: 0;
+}
+
+/* 关闭按钮样式 */
+.leaflet-popup-close-button {
+  color: #999 !important;
+  font-size: 18px !important;
+  padding: 8px !important;
+  transition: color 0.2s ease !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #333 !important;
+}
+
+.store-map__location-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-sm);
+}
+
+.store-map__location-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.store-map__location-item:hover {
+  background: var(--color-bg-primary);
+}
+
+.store-map__location-item.active {
+  background: rgba(225, 37, 27, 0.08);
+}
+
+.store-map__location-item.active .store-map__location-marker {
+  color: var(--color-primary);
+}
+
+.store-map__location-marker {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.store-map__location-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.store-map__location-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.store-map__location-address {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .store-map {
+    grid-template-columns: 1fr;
+  }
+
+  .store-map__sidebar {
+    border-left: none;
+    border-top: 1px solid var(--color-border-light);
+    max-height: 300px;
+  }
+
+  .store-map__location-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}

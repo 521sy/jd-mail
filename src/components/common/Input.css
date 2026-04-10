@@ -1,0 +1,77 @@
+/* Input - 输入框组件样式 */
+
+.jd-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 100%;
+}
+
+/* 标签样式 */
+.jd-input__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* 输入框基础样式 */
+.jd-input__field {
+  height: 42px;
+  padding: 0 var(--spacing-md);
+  font-size: 14px;
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.jd-input__field::placeholder {
+  color: var(--color-text-muted);
+}
+
+.jd-input__field:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(225, 37, 27, 0.1);
+}
+
+/* 多行文本框 */
+.jd-input__textarea {
+  height: auto;
+  padding: var(--spacing-md);
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+/* 选择框 */
+.jd-input__select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--spacing-md) center;
+  padding-right: calc(var(--spacing-md) * 2 + 12px);
+  cursor: pointer;
+}
+
+/* 错误状态 */
+.jd-input--error .jd-input__field {
+  border-color: var(--color-danger);
+}
+
+.jd-input--error .jd-input__field:focus {
+  box-shadow: 0 0 0 3px rgba(255, 77, 79, 0.1);
+}
+
+/* 错误提示文本 */
+.jd-input__error {
+  font-size: 12px;
+  color: var(--color-danger);
+}
+
+/* 辅助说明文本 */
+.jd-input__helper {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}

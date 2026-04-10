@@ -1,0 +1,100 @@
+/* RailwayMap - 铁路线路图样式 */
+.railway-map {
+  padding: 10px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.railway-map h2 {
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+}
+
+.railway-canvas {
+  display: block;
+  margin: 0 auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  touch-action: pan-y;
+}
+
+.railway-zoombar {
+  position: relative;
+  width: 90%;
+  max-width: 780px;
+  height: 24px;
+  margin: 16px auto 0;
+  background: #e8f2ff;
+  border: 1px solid #c5d8f3;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.railway-zoom-window {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  height: 20px;
+  background: rgba(30, 144, 255, 0.25);
+  border: 1px solid #1e90ff;
+  border-radius: 10px;
+  cursor: grab;
+}
+
+.railway-zoom-window:active {
+  cursor: grabbing;
+}
+
+.railway-zoom-label {
+  margin-top: 8px;
+  text-align: center;
+  color: #555;
+  font-size: 13px;
+}
+
+.railway-legend {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #666;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.legend-signal {
+  display: flex;
+  gap: 2px;
+}
+
+.signal-light {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.signal-light.red {
+  background-color: red;
+}
+
+.signal-light.yellow {
+  background-color: yellow;
+}
+
+.signal-light.green {
+  background-color: green;
+}
