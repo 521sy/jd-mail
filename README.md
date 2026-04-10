@@ -74,11 +74,11 @@ jd-mall/
 
 ## 地图配置
 
-如需使用腾讯地图标记功能，请：
+如需使用高德地图标记功能，请：
 
-1. 访问 [腾讯位置服务](https://lbs.qq.com/) 注册账号
+1. 访问 [高德开放平台](https://lbs.amap.com/) 注册账号
 2. 申请 Web JavaScript API 密钥
-3. 在 `src/components/map/StoreMap.jsx` 中替换 `TENCENT_MAP_KEY`
+3. 在 `src/components/map/StoreMap.jsx` 中替换 `VITE_AMAP_KEY`
 
 ## 许可证
 
