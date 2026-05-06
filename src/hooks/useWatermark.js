@@ -20,8 +20,8 @@ export function useWatermark({
   color = 'rgba(0, 0, 0, 0.08)',
   fontSize = 16,
   opacity = 0.08,
-  spacingX = 100,
-  spacingY = 80,
+  spacingX = 70,
+  spacingY = 50,
   angle = -30
 } = {}) {
   const [canvasUrl, setCanvasUrl] = useState('')
