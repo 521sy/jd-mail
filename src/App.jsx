@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { ProductProvider, useProducts } from './context/ProductContext'
 import { Header } from './components/layout/Header'
 import { Watermark, Modal, Button } from './components/common'
-import { ProductList, ProductForm } from './components/product'
+import { ProductList, ProductForm, FileUpload } from './components/product'
 import { StoreMap, DEFAULT_STORE_LOCATIONS, RailwayMap } from './components/map'
 import './App.css'
 
@@ -113,6 +113,8 @@ function AppContent() {
               <p className="app__page-subtitle">
                 {activeNav === 'products'
                   ? '管理系统中的所有商品信息'
+                  : activeNav === 'upload'
+                  ? '大文件分片上传，支持断点续传、秒传检测'
                   : activeNav === 'map'
                   ? '查看全国各地仓库的位置分布'
                   : '查看铁路线路综合图'}
@@ -142,6 +144,11 @@ function AppContent() {
               onViewDetail={handleViewDetail}
               onAdd={handleOpenAddModal}
             />
+          )}
+
+          {/* 文件上传页面 */}
+          {activeNav === 'upload' && (
+            <FileUpload />
           )}
 
           {/* 仓库地图页面 */}

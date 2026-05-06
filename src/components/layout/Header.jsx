@@ -10,6 +10,7 @@ import './Header.css'
  */
 const NAV_ITEMS = [
   { id: 'products', label: '商品管理', icon: '📦' },
+  { id: 'upload', label: '文件上传', icon: '📤' },
   { id: 'map', label: '仓库地图', icon: '📍' },
   { id: 'railway', label: '铁路线路', icon: '🚂' }
 ]

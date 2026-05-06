@@ -1,0 +1,493 @@
+.fu-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== 总体进度条 ===== */
+.fug-progress {
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+.fug-progress--hashing { border-color: #ffe58f }
+.fug-progress--uploading { border-color: #91caff }
+.fug-progress--done { border-color: #b7eb8f; background: #f6ffed }
+
+.fug-progress__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.fug-progress__left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fug-progress__phase {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.fug-progress__stats {
+  font-size: 13px;
+  color: #999;
+}
+
+.fug-progress__percent {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.fug-progress__track {
+  width: 100%;
+  height: 10px;
+  background: #f0f0f0;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.fug-progress__fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width .4s ease;
+}
+
+.fug-progress__fill--idle { background: #d9d9d9 }
+.fug-progress__fill--hashing { background: linear-gradient(90deg, #faad14, #ffc53d); animation: fug-stripe 1s linear infinite; background-size: 20px 100% }
+.fug-progress__fill--uploading { background: linear-gradient(90deg, #1677ff, #69b1ff); animation: fug-stripe 1s linear infinite; background-size: 20px 100% }
+.fug-progress__fill--done { background: #52c41a }
+
+@keyframes fug-stripe {
+  0% { background-position: 0 0 }
+  100% { background-position: 20px 0 }
+}
+
+/* ===== 流程说明面板 ===== */
+.fug-guide {
+  background: #fafbfc;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.fug-guide__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.fug-guide__header svg { color: #1677ff; flex-shrink: 0 }
+
+.fug-guide__badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+  background: #e6f4ff;
+  color: #1677ff;
+  margin-left: auto;
+}
+
+.fug-guide__badge--done { background: #d9f7be; color: #389e0d }
+.fug-guide__badge--error { background: #ffccc7; color: #cf1322 }
+
+.fug-guide__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ===== 流程步骤 ===== */
+.fug-step {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  opacity: .45;
+  transition: opacity .3s;
+}
+
+.fug-step--active,
+.fug-step--done {
+  opacity: 1;
+}
+
+.fug-step__indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 32px;
+}
+
+.fug-step__circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8e8e8;
+  color: #999;
+  flex-shrink: 0;
+  transition: all .3s;
+}
+
+.fug-step--done .fug-step__circle {
+  background: #d9f7be;
+  color: #389e0d;
+}
+
+.fug-step--active .fug-step__circle {
+  background: #e6f4ff;
+  color: #1677ff;
+  box-shadow: 0 0 0 3px rgba(22, 119, 255, .15);
+}
+
+.fug-step__num {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fug-step__line {
+  width: 2px;
+  flex: 1;
+  min-height: 20px;
+  background: #e8e8e8;
+  margin: 4px 0;
+  transition: background .3s;
+}
+
+.fug-step__line--done {
+  background: #b7eb8f;
+}
+
+.fug-step__content {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 12px;
+}
+
+.fug-step__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 4px;
+  transition: color .3s;
+}
+
+.fug-step--active .fug-step__label { color: #1677ff }
+.fug-step--done .fug-step__label { color: #333 }
+
+.fug-step__desc {
+  font-size: 13px;
+  color: #999;
+  line-height: 1.6;
+  transition: color .3s;
+}
+
+.fug-step--active .fug-step__desc { color: #666 }
+
+@keyframes fug-spin {
+  to { stroke-dashoffset: -32 }
+}
+
+.fug-spin { animation: fug-spin 1.5s linear infinite }
+
+/* 拖拽上传区 */
+.fu-dropzone {
+  border: 2px dashed #d0d5dd;
+  border-radius: 12px;
+  padding: 64px 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  background: #fafbfc;
+}
+
+.fu-dropzone:hover,
+.fu-dropzone--active {
+  border-color: #e4393c;
+  background: #fff5f5;
+}
+
+.fu-dropzone__input { display: none }
+
+.fu-dropzone__icon {
+  color: #bbb;
+  margin-bottom: 16px;
+}
+
+.fu-dropzone--active .fu-dropzone__icon { color: #e4393c }
+
+.fu-dropzone__title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.fu-dropzone__hint {
+  font-size: 13px;
+  color: #999;
+}
+
+/* 工具栏 */
+.fu-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fu-stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.fu-stat {
+  font-size: 13px;
+  color: #666;
+  padding: 4px 10px;
+  background: #f5f5f5;
+  border-radius: 12px;
+}
+
+.fu-stat--pending { background: #fff7e6; color: #d48806 }
+.fu-stat--uploading { background: #e6f4ff; color: #1677ff }
+.fu-stat--success { background: #f6ffed; color: #389e0d }
+.fu-stat--error { background: #fff2f0; color: #cf1322 }
+
+.fu-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* 文件列表 */
+.fu-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 文件卡片 */
+.fu-file-card {
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 16px 20px;
+  background: #fff;
+  transition: border-color .2s;
+}
+
+.fu-file-card--uploading { border-color: #91caff }
+.fu-file-card--success { border-color: #b7eb8f; background: #f6ffed }
+.fu-file-card--error { border-color: #ffccc7; background: #fff2f0 }
+
+.fu-file-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.fu-file-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fu-file-icon { color: #999; flex-shrink: 0 }
+
+.fu-file-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fu-file-size {
+  font-size: 12px;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.fu-file-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fu-tag {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.fu-tag--hashing { background: #fff7e6; color: #d48806 }
+.fu-tag--uploading { background: #e6f4ff; color: #1677ff }
+.fu-tag--success { background: #d9f7be; color: #389e0d }
+.fu-tag--error { background: #ffccc7; color: #cf1322 }
+
+.fu-remove-btn {
+  font-size: 12px;
+  color: #999;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.fu-remove-btn:hover { color: #e4393c; background: #fff2f0 }
+
+/* 总体进度条 */
+.fu-overall-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.fu-overall-progress__bar {
+  flex: 1;
+  height: 6px;
+  background: #f0f0f0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fu-overall-progress__fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width .3s ease;
+}
+
+.fu-overall-progress__fill--hashing { background: #faad14 }
+.fu-overall-progress__fill--uploading { background: linear-gradient(90deg, #1677ff, #69b1ff) }
+
+.fu-overall-progress__text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  min-width: 36px;
+  text-align: right;
+}
+
+/* Hash 信息 */
+.fu-hash-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.fu-hash-label { color: #999; flex-shrink: 0 }
+
+.fu-hash-value {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  color: #666;
+  background: #f5f5f5;
+  padding: 2px 8px;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+/* 分片网格 */
+.fu-chunk-grid {
+  margin-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 12px;
+}
+
+.fu-chunk-grid__header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 8px;
+}
+
+.fu-chunk-stats { font-weight: 500; color: #666 }
+
+.fu-chunk-grid__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 6px;
+}
+
+/* 单个分片 */
+.fu-chunk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #f5f5f5;
+  transition: all .2s;
+}
+
+.fu-chunk--success { background: #d9f7be }
+.fu-chunk--uploading { background: #e6f4ff }
+.fu-chunk--error { background: #ffccc7 }
+
+.fu-chunk__index {
+  font-size: 11px;
+  font-weight: 600;
+  color: #999;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.fu-chunk--success .fu-chunk__index { color: #389e0d }
+.fu-chunk--uploading .fu-chunk__index { color: #1677ff }
+
+.fu-chunk__bar {
+  width: 100%;
+  height: 3px;
+  background: rgba(0,0,0,.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.fu-chunk__fill {
+  height: 100%;
+  background: #1677ff;
+  border-radius: 2px;
+  transition: width .3s ease;
+}
+
+.fu-chunk--success .fu-chunk__fill { background: #52c41a }
+
+.fu-error-msg {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #cf1322;
+  padding: 8px 12px;
+  background: #fff2f0;
+  border-radius: 6px;
+  border: 1px solid #ffccc7;
+}

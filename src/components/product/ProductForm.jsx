@@ -3,7 +3,7 @@
  * 用于添加和编辑产品信息
  */
 import { useState, useEffect } from 'react'
-import { Input, Textarea, Select, Button } from '../common'
+import { Input, Textarea, Select, Button, Upload } from '../common'
 import './ProductForm.css'
 
 /**
@@ -103,10 +103,7 @@ export function ProductForm({ initialData, onSubmit, onCancel }) {
       newErrors.description = '请输入产品描述'
     }
 
-    // 图片URL验证（可选，但如果有则需要验证格式）
-    if (formData.image && !formData.image.startsWith('http')) {
-      newErrors.image = '请输入有效的图片URL'
-    }
+    // 图片验证（可选字段，Upload 组件自行校验）
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -189,15 +186,20 @@ export function ProductForm({ initialData, onSubmit, onCancel }) {
         required
       />
 
-      {/* 图片URL */}
-      <Input
-        label="图片URL"
-        name="image"
-        value={formData.image}
-        onChange={handleChange}
-        placeholder="https://example.com/image.jpg"
+      {/* 产品图片上传 */}
+      <Upload
+        label="产品图片"
+        accept="image/*"
+        maxSize={50}
+        helperText="支持 JPG、PNG、WebP，最大 50MB，留空使用默认图片"
         error={errors.image}
-        helperText="留空将使用默认图片"
+        onChange={(data) => {
+          setFormData(prev => ({
+            ...prev,
+            image: data?.objectUrl || ''
+          }))
+          if (errors.image) setErrors(prev => ({ ...prev, image: '' }))
+        }}
       />
 
       {/* 仓库位置 */}
